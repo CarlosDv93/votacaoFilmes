@@ -1,4 +1,4 @@
-# Votação do Filme
+# Cinema com o Chat
 
 Site para a streamer e o chat da live escolherem juntos o filme da noite.
 

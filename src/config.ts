@@ -4,7 +4,7 @@
  */
 
 /** Nome do app (provisório). Trocar aqui troca em todo o site. */
-export const APP_NAME = 'Votação do Filme';
+export const APP_NAME = 'Cinema com o Chat';
 
 /** Toda exibição de data e hora usa o horário de Brasília (GMT-3). */
 export const FUSO_HORARIO = 'America/Sao_Paulo';

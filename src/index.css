@@ -109,7 +109,16 @@ body {
 .painel { display: flex; flex-direction: column; gap: 16px; align-items: center; }
 .painel > * { width: 100%; max-width: 640px; }
 .painel > .botao { width: auto; }
-.links { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.links { text-align: left; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; background: rgba(255, 255, 255, 0.03); }
+.links > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+  min-height: 48px; padding: 0 16px; font-weight: 600; user-select: none;
+}
+.links > summary::-webkit-details-marker { display: none; }
+.links > summary::after { content: "▸"; color: var(--destaque); transition: transform 0.15s; }
+.links[open] > summary::after { transform: rotate(90deg); }
+.links > summary:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 10px; }
+.links__lista { display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 16px; }
 .link-copiavel__rotulo { display: block; font-size: 0.9rem; opacity: 0.8; margin-bottom: 4px; }
 .link-copiavel__linha { display: flex; gap: 8px; align-items: center; }
 .link-copiavel code {

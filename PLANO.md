@@ -1,7 +1,7 @@
-# Votação do Filme — Plano do projeto
+# Cinema com o Chat — Plano do projeto
 
 > Documento de planejamento para ser lido pela IA no início da sessão de código.
-> Nome do app: **Votação do Filme** (provisório). Deve existir em UM único lugar do código (ex.: `APP_NAME` em `src/config.ts`), para ser trocado depois sem esforço.
+> Nome do app: **Cinema com o Chat** (antes: "Votação do Filme"). Deve existir em UM único lugar do código (ex.: `APP_NAME` em `src/config.ts`), para ser trocado depois sem esforço.
 > Idioma da interface e do código de domínio: português do Brasil.
 
 ## 1. O que é
@@ -288,7 +288,7 @@ Não perder de vista, e revisar antes de abrir o app para outros streamers ou pa
   - Limite de votações criadas por hora por IP em hash (mais aberto, bom se outros streamers forem usar).
   - Obrigatório resolver **antes** de divulgar o endereço do site para além da streamer de teste.
 - [ ] Mostrar quem indicou cada filme (hoje aparece só o filme).
-- [ ] Nome definitivo do app (provisório: "Votação do Filme").
+- [x] Nome definitivo do app: "Cinema com o Chat".
 - [ ] Personalização do visual pela streamer.
 - [ ] Histórico de filmes já escolhidos, para não repetir.
 

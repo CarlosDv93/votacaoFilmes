@@ -125,14 +125,17 @@ function Painel({ votacao: inicial, aoSair }: { votacao: VotacaoAdmin; aoSair: (
         </p>
       )}
 
-      <section className="links">
-        <LinkCopiavel rotulo="Link para o chat votar" url={`${origem}/v/${votacao.slug}`} />
-        <LinkCopiavel rotulo="Link do overlay (fonte de navegador no OBS)" url={`${origem}/overlay/${votacao.slug}`} />
-        <LinkCopiavel rotulo="Link deste painel (secreto, não mande para ninguém)" url={`${origem}/admin/${votacao.admin_slug}`} />
-      </section>
-
       {/* Preparando: primeiro os filmes, depois "Abrir". Durante/depois: o controle da votação vem antes. */}
       {votacao.status === 'rascunho' ? [lista, controle] : [controle, lista]}
+
+      <details className="links" open={recemCriada}>
+        <summary>🔗 Links da votação</summary>
+        <div className="links__lista">
+          <LinkCopiavel rotulo="Link para o chat votar" url={`${origem}/v/${votacao.slug}`} />
+          <LinkCopiavel rotulo="Link do overlay (fonte de navegador no OBS)" url={`${origem}/overlay/${votacao.slug}`} />
+          <LinkCopiavel rotulo="Link deste painel (secreto, não mande para ninguém)" url={`${origem}/admin/${votacao.admin_slug}`} />
+        </div>
+      </details>
 
       <button type="button" className="botao" onClick={sair}>
         Sair do painel
