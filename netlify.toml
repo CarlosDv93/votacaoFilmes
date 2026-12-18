@@ -1,0 +1,46 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[dev]
+  framework = "vite"
+
+# Qualquer rota do site cai no React (que mostra "não encontrado" quando for o caso).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Cabeçalhos de segurança (PLANO.md 3.12).
+# Em todas as páginas: o navegador não "adivinha" tipos de arquivo e não manda o endereço completo para outros sites.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Painel: nunca manda o endereço (que é secreto) para outros sites e não pode ser aberto dentro de um quadro.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
+
+# Página inicial e página de votação: não podem ser abertas dentro de um quadro (evita enganar cliques).
+# O overlay (/overlay/*) fica de fora de propósito: ferramentas de live às vezes o abrem dentro de um quadro.
+[[headers]]
+  for = "/"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
+
+[[headers]]
+  for = "/v/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
